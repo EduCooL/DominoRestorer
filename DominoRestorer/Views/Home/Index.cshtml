@@ -1,0 +1,78 @@
+﻿@{
+    ViewData["Title"] = "Главная";
+}
+
+<div class="container py-5">
+    <div class="p-5 mb-4 bg-body-tertiary rounded-3 shadow-sm border position-relative overflow-hidden">
+        <div class="container-fluid py-5 position-relative" style="z-index: 2;">
+            <h1 class="display-4 fw-bold">Добро пожаловать в <span class="text-primary">DominoRestorer</span></h1>
+            <p class="col-md-8 fs-4 opacity-75">
+                Платформа для автоматизированной проверки кода на Python. Решайте задачи,
+                проходите тесты и отслеживайте свой прогресс в реальном времени.
+            </p>
+            @if (!User.Identity.IsAuthenticated)
+            {
+                <a asp-controller="Account" asp-action="Register" class="btn btn-primary btn-lg px-4 me-md-2 shadow">Начать обучение</a>
+                <a asp-controller="Account" asp-action="Login" class="btn btn-outline-info btn-lg px-4">Войти</a>
+            }
+            else
+            {
+                <a asp-controller="Tasks" asp-action="Index" class="btn btn-primary btn-lg px-4 shadow">К списку задач</a>
+            }
+        </div>
+        <div class="position-absolute bottom-0 end-0 opacity-25 d-none d-lg-block" style="transform: translate(10%, 10%);">
+            <i class="bi bi-code-square" style="font-size: 20rem;"></i>
+        </div>
+    </div>
+
+    <div class="row g-4 py-5">
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm bg-body-tertiary border-secondary-subtle">
+                <div class="card-body">
+                    <div class="feature-icon bg-primary bg-gradient text-white rounded-3 mb-3 d-inline-flex align-items-center justify-content-center" style="width: 3rem; height: 3rem;">
+                        <i class="bi bi-cpu fs-4"></i>
+                    </div>
+                    <h5 class="fw-bold">Автоматическая проверка</h5>
+                    <p class="opacity-75 small">Ваш код запускается в изолированной среде и мгновенно проверяется на наборе тестов.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm bg-body-tertiary border-secondary-subtle">
+                <div class="card-body">
+                    <div class="feature-icon bg-success bg-gradient text-white rounded-3 mb-3 d-inline-flex align-items-center justify-content-center" style="width: 3rem; height: 3rem;">
+                        <i class="bi bi-clock-history fs-4"></i>
+                    </div>
+                    <h5 class="fw-bold">История решений</h5>
+                    <p class="opacity-75 small">Мы сохраняем каждую вашу попытку. Вы всегда можете вернуться к старому коду и проанализировать ошибки.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm bg-body-tertiary border-secondary-subtle">
+                <div class="card-body">
+                    <div class="feature-icon bg-warning bg-gradient text-dark rounded-3 mb-3 d-inline-flex align-items-center justify-content-center" style="width: 3rem; height: 3rem;">
+                        <i class="bi bi-terminal fs-4"></i>
+                    </div>
+                    <h5 class="fw-bold">Python среда</h5>
+                    <p class="opacity-75 small">Пишите код прямо в браузере. Поддерживаются стандартные библиотеки и ввод данных через stdin.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Немного подсветим карточки при наведении в темной теме */
+    .card:hover {
+        transform: translateY(-5px);
+        border-color: var(--bs-primary) !important;
+        transition: all 0.3s ease;
+    }
+
+    .feature-icon {
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+</style>

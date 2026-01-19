@@ -1,0 +1,84 @@
+﻿@model IEnumerable<DominoRestorer.Models.TestHistory>
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Мои решения</h2>
+        <a asp-controller="Tasks" asp-action="Index" class="btn btn-outline-primary">К списку задач</a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th style="width: 20%">Задача</th>
+                        <th style="width: 15%">Дата и время</th>
+                        <th style="width: 10%">Статус</th>
+                        <th style="width: 40%">Заметки / Ошибки</th>
+                        <th style="width: 15%" class="text-end">Действие</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var record in Model)
+                    {
+                        var collapseId = "logCollapse" + record.Id;
+                        <tr>
+                            <td><strong>@record.TestTask?.Title</strong></td>
+                            <td>@record.ExecutionDate.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td>
+                                @if (record.IsPassed)
+                                {
+                                    <span class="badge bg-success"><i class="bi bi-check-circle"></i> Пройдено</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger"><i class="bi bi-x-circle"></i> Ошибка</span>
+                                }
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-info" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#@collapseId">
+                                    <i class="bi bi-terminal"></i> Детали тестов
+                                </button>
+
+                                <div class="collapse mt-2" id="@collapseId">
+                                    <div class="card card-body bg-light p-2 shadow-sm"
+                                         style="white-space: pre-wrap; font-family: monospace; font-size: 0.8rem; max-height: 250px; overflow-y: auto; line-height: 1.2;">
+                                        @record.Notes
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-end">
+                                <button class="btn btn-sm btn-outline-secondary"
+                                        onclick="showCode('@Uri.EscapeDataString(record.SubmittedAnswer)')">
+                                    Показать код
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="codeModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content bg-dark text-white">
+            <div class="modal-header border-secondary">
+                <h5 class="modal-title">Отправленный код</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <pre id="codeContent" class="p-3 bg-black rounded" style="font-family: monospace;"></pre>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function showCode(encodedCode) {
+        document.getElementById('codeContent').innerText = decodeURIComponent(encodedCode);
+        new bootstrap.Modal(document.getElementById('codeModal')).show();
+    }
+</script>

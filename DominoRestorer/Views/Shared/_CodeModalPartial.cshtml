@@ -1,0 +1,33 @@
+﻿<div class="modal fade" id="codeModal" tabindex="-1" aria-labelledby="codeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-dark text-white">
+                <h5 class="modal-title" id="codeModalLabel">💾 Просмотр отправленного кода</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-0">
+                <pre id="modalCodeContent" class="mb-0 p-3 bg-dark text-info" style="min-height: 300px; white-space: pre-wrap; font-family: monospace;"></pre>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+                <button type="button" class="btn btn-outline-primary" onclick="copyToClipboard()">Копировать код</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function showCode(encodedCode) {
+        const decoded = decodeURIComponent(encodedCode);
+        document.getElementById('modalCodeContent').textContent = decoded;
+        const modal = new bootstrap.Modal(document.getElementById('codeModal'));
+        modal.show();
+    }
+
+    function copyToClipboard() {
+        const code = document.getElementById('modalCodeContent').textContent;
+        navigator.clipboard.writeText(code).then(() => {
+            alert("Код скопирован в буфер обмена");
+        });
+    }
+</script>

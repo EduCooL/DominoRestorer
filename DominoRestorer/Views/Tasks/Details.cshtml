@@ -1,0 +1,72 @@
+﻿@model DominoRestorer.Models.TestTask
+@{
+    var history = ViewBag.History as List<DominoRestorer.Models.TestHistory>;
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-7">
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-dark text-white py-3">
+                    <h3 class="mb-0">@Model.Title</h3>
+                </div>
+                <div class="card-body p-4">
+
+                    <div class="mb-4">
+                        <h5 class="fw-bold text-primary">Описание:</h5>
+                        <p style="white-space: pre-wrap;">@Model.Description</p>
+                    </div>
+
+                    <div class="p-3 mb-3 bg-light border-start border-4 border-info rounded">
+                        <h6 class="fw-bold">Входные данные:</h6>
+                        <p class="mb-0" style="white-space: pre-wrap;">@(string.IsNullOrWhiteSpace(Model.InputRequirements) ? "Не указано" : Model.InputRequirements)</p>
+                    </div>
+
+                    <div class="p-3 mb-4 bg-light border-start border-4 border-success rounded">
+                        <h6 class="fw-bold">Выходные данные:</h6>
+                        <p class="mb-0" style="white-space: pre-wrap;">@(string.IsNullOrWhiteSpace(Model.OutputRequirements) ? "Не указано" : Model.OutputRequirements)</p>
+                    </div>
+
+                    <hr />
+
+                    <form asp-action="SubmitResult" method="post">
+                        <input type="hidden" name="taskId" value="@Model.Id" />
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Ваше решение (Python):</label>
+                            <textarea name="answer" id="codeEditor" class="form-control bg-dark text-info font-monospace p-3" rows="10"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 btn-lg shadow">Проверить решение</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-5">
+            <h5 class="fw-bold mb-3">Мои попытки</h5>
+            <div class="accordion" id="historyAccordion">
+                @if (history != null && history.Any())
+                {
+                    foreach (var item in history)
+                    {
+                        string cid = "collapse" + item.Id;
+                        <div class="accordion-item mb-2 border-0 shadow-sm">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed py-2" type="button" data-bs-toggle="collapse" data-bs-target="#@cid">
+                                    <span class="badge @(item.IsPassed ? "bg-success" : "bg-danger") me-2">@(item.IsPassed ? "OK" : "ERR")</span>
+                                    <small class="text-muted">@item.ExecutionDate.ToString("HH:mm:ss")</small>
+                                </button>
+                            </h2>
+                            <div id="@cid" class="accordion-collapse collapse" data-bs-parent="#historyAccordion">
+                                <div class="accordion-body bg-light small">
+                                    <strong>Лог тестов:</strong>
+                                    <pre class="bg-white p-2 border rounded mt-1">@item.Notes</pre>
+                                    <button class="btn btn-sm btn-link p-0" onclick="document.getElementById('codeEditor').value = decodeURIComponent(`@Uri.EscapeDataString(item.SubmittedAnswer)`)">Восстановить код</button>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>

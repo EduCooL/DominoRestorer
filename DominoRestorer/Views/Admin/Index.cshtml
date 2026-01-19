@@ -1,0 +1,44 @@
+﻿@model IEnumerable<DominoRestorer.Models.TestTask>
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Панель администратора</h2>
+        <a asp-action="CreateTask" class="btn btn-primary">+ Создать задачу</a>
+    </div>
+    <div class="mb-3">
+        <a asp-action="Users" class="btn btn-outline-dark">
+            <i class="bi bi-people"></i> Управление пользователями
+        </a>
+    </div>
+    <div class="card shadow-sm">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Название</th>
+                    <th>Дата создания</th>
+                    <th class="text-end">Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var task in Model)
+                {
+                    <tr>
+                        <td>@task.Id</td>
+                        <td><strong>@task.Title</strong></td>
+                        <td>@task.CreatedAt.ToString("dd.MM.yyyy")</td>
+                        <td class="text-end">
+                            <a asp-action="ManageTests" asp-route-id="@task.Id" class="btn btn-sm btn-outline-info">Тесты</a>
+                            <a asp-action="EditTask" asp-route-id="@task.Id" class="btn btn-sm btn-outline-warning">Править</a>
+
+                            <form asp-action="DeleteTask" asp-route-id="@task.Id" method="post" class="d-inline"
+                                  onsubmit="return confirm('Удалить задачу и все её тесты?')">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Удалить</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

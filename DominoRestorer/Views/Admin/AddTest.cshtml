@@ -1,0 +1,18 @@
+﻿@model DominoRestorer.Models.TestCase
+
+<h4>Добавить тест для задачи ID: @ViewBag.TaskId</h4>
+<form asp-action="AddTest" method="post">
+    <input type="hidden" asp-for="TestTaskId" value="@ViewBag.TaskId" />
+
+    <div class="mb-3">
+        <label>Входные данные (Input)</label>
+        <textarea asp-for="InputData" class="form-control" rows="3"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label>Ожидаемый выход (Output)</label>
+        <textarea asp-for="OutputData" class="form-control" rows="3"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Сохранить тест</button>
+</form>

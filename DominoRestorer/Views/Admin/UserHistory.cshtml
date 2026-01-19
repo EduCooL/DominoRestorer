@@ -1,0 +1,66 @@
+﻿@model IEnumerable<DominoRestorer.Models.TestHistory>
+
+<div class="container mt-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Users">Пользователи</a></li>
+            <li class="breadcrumb-item active">История: @ViewBag.UserName</li>
+        </ol>
+    </nav>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>История решений: <span class="text-primary">@ViewBag.UserName</span></h2>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">Этот пользователь еще не отправлял решений.</div>
+    }
+    else
+    {
+        <div class="card shadow-sm">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Задача</th>
+                        <th>Дата</th>
+                        <th>Статус</th>
+                        <th style="width: 40%;">Логи тестов</th>
+                        <th class="text-end">Действие</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var record in Model)
+                    {
+                        var collapseId = "adminLog" + record.Id;
+                        <tr>
+                            <td>@record.TestTask?.Title</td>
+                            <td>@record.ExecutionDate.ToString("dd.MM HH:mm")</td>
+                            <td>
+                                <span class="badge @(record.IsPassed ? "bg-success" : "bg-danger")">
+                                    @(record.IsPassed ? "OK" : "Error")
+                                </span>
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-light border" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#@collapseId">
+                                    Развернуть логи
+                                </button>
+                                <div class="collapse mt-2" id="@collapseId">
+                                    <pre class="p-2 bg-light border rounded small" style="white-space: pre-wrap;">@record.Notes</pre>
+                                </div>
+                            </td>
+                            <td class="text-end">
+                                <button class="btn btn-sm btn-outline-secondary" onclick="showCode('@Uri.EscapeDataString(record.SubmittedAnswer)')">
+                                    Код
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+@await Html.PartialAsync("_CodeModalPartial")

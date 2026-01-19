@@ -1,0 +1,31 @@
+﻿@model IEnumerable<DominoRestorer.Models.TestTask>
+
+<div class="container mt-4">
+    <h2 class="mb-4">Доступные тесты</h2>
+
+    @if (TempData["LastResult"] != null)
+    {
+        <div class="alert @(TempData["LastResult"].ToString().Contains("Успешно") ? "alert-success" : "alert-danger") alert-dismissible fade show">
+            @TempData["LastResult"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="row">
+        @foreach (var task in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title text-primary">@task.Title</h5>
+                        <p class="card-text text-muted flex-grow-1">
+                            @(task.Description.Length > 100 ? task.Description.Substring(0, 97) + "..." : task.Description)
+                        </p>
+                        <hr />
+                        <a asp-action="Details" asp-route-id="@task.Id" class="btn btn-primary w-100">Перейти к решению</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
